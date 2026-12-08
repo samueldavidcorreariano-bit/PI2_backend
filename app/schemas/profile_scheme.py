@@ -2,6 +2,7 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
+# creacion de los esqumas que van a manejar los perfiles dentro y fuera de la API
 
 class ProfileBase(BaseModel):
     full_name: str | None = Field(default=None, max_length=120)

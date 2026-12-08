@@ -5,7 +5,8 @@ from app.models.profile_model import ProfileDB
 from app.schemas.profile_scheme import ProfileCreate, ProfileUpdate
 from app.security import CurrentUser
 
-
+# devolver un perfil si esta registrado en el proyecto de supabase y esta en la base de datos 
+# o crear un nuevo perfil en la base de datos si solamente esta registrado en la base de datos
 def get_or_create_profile(db: Session, current_user: CurrentUser) -> ProfileDB:
     stmt = select(ProfileDB).where(ProfileDB.id == current_user.user_id)
     profile = db.scalar(stmt)
@@ -30,7 +31,7 @@ def get_or_create_profile(db: Session, current_user: CurrentUser) -> ProfileDB:
     db.refresh(profile)
     return profile
 
-
+# Modificar datos no sensibles de un perfil
 def update_profile(db: Session, profile: ProfileDB, data: ProfileUpdate) -> ProfileDB:
     updates = data.model_dump(exclude_unset=True)
     for field, value in updates.items():

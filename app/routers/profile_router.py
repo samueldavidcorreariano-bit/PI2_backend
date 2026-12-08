@@ -6,6 +6,7 @@ from app.schemas.profile_scheme import ProfileResponse, ProfileUpdate
 from app.security import CurrentUser, get_current_user
 from app.services.profile_service import get_or_create_profile, update_profile
 
+# ruta para los perfiles de usuario con prefijo "/profiles"
 router = APIRouter(prefix="/profiles", tags=["profiles"])
 
 

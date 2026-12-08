@@ -3,6 +3,8 @@ from fastapi import FastAPI
 
 from app.routers import profile_router
 
+# main de la API
+
 app = FastAPI(
     title="API DE GESTION DE ESPACIOS DE TRABAJO",
     version = "1.0.0"

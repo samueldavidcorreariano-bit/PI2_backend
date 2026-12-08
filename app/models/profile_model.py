@@ -5,7 +5,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database import Base
 
-
+# modelo para el perfil en la base de datos
 class ProfileDB(Base):
     __tablename__ = "profiles"
 

@@ -1,6 +1,6 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-
+# configuracion para las variables de entorno
 class Settings(BaseSettings):
     database_url: str
     supabase_jwt_secret: str = ""
