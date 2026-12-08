@@ -1,0 +1,27 @@
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+
+from app.database import get_db
+from app.schemas.profile_scheme import ProfileResponse, ProfileUpdate
+from app.security import CurrentUser, get_current_user
+from app.services.profile_service import get_or_create_profile, update_profile
+
+router = APIRouter(prefix="/profiles", tags=["profiles"])
+
+
+@router.get("/me", response_model=ProfileResponse)
+def read_my_profile(
+    db: Session = Depends(get_db),
+    current_user: CurrentUser = Depends(get_current_user),
+):
+    return get_or_create_profile(db, current_user)
+
+
+@router.put("/me", response_model=ProfileResponse)
+def update_my_profile(
+    payload: ProfileUpdate,
+    db: Session = Depends(get_db),
+    current_user: CurrentUser = Depends(get_current_user),
+):
+    profile = get_or_create_profile(db, current_user)
+    return update_profile(db, profile, payload)

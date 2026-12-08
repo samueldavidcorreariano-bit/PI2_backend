@@ -1,14 +1,14 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    yield
+from app.routers import profile_router
 
 app = FastAPI(
     title="API DE GESTION DE ESPACIOS DE TRABAJO",
     version = "1.0.0"
     )
+
+app.include_router(profile_router.router)
 
 @app.get("/health")
 def healt_check():
