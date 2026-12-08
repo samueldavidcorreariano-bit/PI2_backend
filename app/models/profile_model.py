@@ -1,11 +1,20 @@
-from sqlalchemy import Column, Integer, String
+from datetime import datetime, timezone
+
+from sqlalchemy import Boolean, DateTime, String, func
+from sqlalchemy.orm import Mapped, mapped_column
+
 from app.database import Base
-from datetime import datetime as DateTime
+
 
 class ProfileDB(Base):
     __tablename__ = "profiles"
-    id = Column(String, primary_key=True)
-    email = Column(String, unique=True ,nullable=False)
-    full_name = Column(String)
-    is_host = Column(bool,default=False)
-    crated_at = Column(DateTime, default=DateTime.now())
+
+    id: Mapped[str] = mapped_column(String, primary_key=True)
+    email: Mapped[str] = mapped_column(String, unique=True, nullable=False)
+    full_name: Mapped[str | None] = mapped_column(String, nullable=True)
+    is_host: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False,
+    )
