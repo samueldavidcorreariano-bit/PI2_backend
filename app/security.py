@@ -3,7 +3,7 @@ from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 import jwt
 from jwt import PyJWKClient
-
+import uuid
 from app.config import settings
 
 # modulo de seguridad de la API
@@ -16,7 +16,7 @@ jwks_client = PyJWKClient(jwks_url)
 # clase para el manejo de un usuario mientrar se autentica
 @dataclass
 class CurrentUser:
-    user_id: str
+    user_id: uuid.UUID
     email: str | None
     aal: str
     claims: dict

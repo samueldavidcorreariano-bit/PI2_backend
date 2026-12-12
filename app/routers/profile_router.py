@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.schemas.profile_scheme import ProfileResponse, ProfileUpdate
-from app.security import CurrentUser, get_current_user
+from app.security import CurrentUser, get_current_user, require_mfa_aal2
 from app.services.profile_service import get_or_create_profile, update_profile
 
 # ruta para los perfiles de usuario con prefijo "/profiles"
@@ -22,7 +22,7 @@ def read_my_profile(
 def update_my_profile(
     payload: ProfileUpdate,
     db: Session = Depends(get_db),
-    current_user: CurrentUser = Depends(get_current_user),
+    current_user: CurrentUser = Depends(require_mfa_aal2),
 ):
     profile = get_or_create_profile(db, current_user)
     return update_profile(db, profile, payload)
