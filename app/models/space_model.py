@@ -18,8 +18,11 @@ from sqlalchemy import (
 )
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-
+from typing import TYPE_CHECKING
 from app.database import Base 
+from app.models.reservation_model import ReservationDB
+from app.models.space_image_model import SpaceImageDB
+
 
 
 class SpaceDB(Base):
@@ -62,7 +65,15 @@ class SpaceDB(Base):
         cascade="all, delete-orphan",
         order_by="SpaceAvailabilityDB.day_of_week, SpaceAvailabilityDB.start_time",
     )
-
+    reservations: Mapped[list["ReservationDB"]] = relationship(
+        back_populates="space",
+        cascade="all, delete-orphan",
+    )
+    images: Mapped[list["SpaceImageDB"]] = relationship(
+    back_populates="space",
+    cascade="all, delete-orphan",
+    order_by=lambda: SpaceImageDB.display_order,
+)
 
 class SpaceAvailabilityDB(Base):
     __tablename__ = "space_availabilities"

@@ -3,7 +3,8 @@ from decimal import Decimal
 import uuid
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
-
+from app.schemas.reservation_schema import PublicSpaceReservationResponse
+from app.schemas.space_images_schema import SpaceImageResponse
 
 class AvailabilitySlotBase(BaseModel):
     day_of_week: int = Field(
@@ -69,5 +70,7 @@ class SpaceResponse(BaseModel):
     created_at: datetime
     updated_at: datetime
     availabilities: list[AvailabilitySlotResponse] = []
+    reservations: list[PublicSpaceReservationResponse] = []
+    images: list[SpaceImageResponse] = []
 
     model_config = ConfigDict(from_attributes=True)

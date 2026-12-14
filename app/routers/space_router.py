@@ -23,7 +23,7 @@ router = APIRouter(prefix="/spaces", tags=["Spaces"])
     response_model=SpaceResponse,
     status_code=status.HTTP_201_CREATED,
 )
-def create_new_space(
+def create_new_space_endpoint(
     space_in: SpaceCreate,
     db: Session = Depends(get_db),
     current_user: CurrentUser = Depends(require_mfa_aal2),
@@ -53,7 +53,7 @@ def search_spaces_endpoint(
     )
 
 @router.get("/my-spaces", response_model=list[SpaceResponse])
-def list_my_spaces(
+def list_my_spaces_endpoint(
     db: Session = Depends(get_db),
     current_user: CurrentUser = Depends(get_current_user),
 ) -> list[SpaceResponse]:
@@ -62,7 +62,7 @@ def list_my_spaces(
 
 
 @router.get("/host/{host_id}", response_model=list[SpaceResponse])
-def list_spaces_by_host(
+def list_spaces_by_host_endpoint(
     host_id: uuid.UUID,
     db: Session = Depends(get_db),
 ) -> list[SpaceResponse]:
@@ -71,7 +71,7 @@ def list_spaces_by_host(
 
 
 @router.get("/{space_id}", response_model=SpaceResponse)
-def read_space(
+def read_space_endpoint(
     space_id: uuid.UUID,
     db: Session = Depends(get_db),
 ) -> SpaceResponse:
@@ -80,7 +80,7 @@ def read_space(
 
 
 @router.patch("/{space_id}", response_model=SpaceResponse)
-def patch_space(
+def patch_space_endpoint(
     space_id: uuid.UUID,
     space_in: SpaceUpdate,
     db: Session = Depends(get_db),
@@ -95,7 +95,7 @@ def patch_space(
     )
 
 @router.delete("/{space_id}", status_code=status.HTTP_204_NO_CONTENT)
-def remove_space(
+def remove_space_endpoint(
     space_id: uuid.UUID,
     db: Session = Depends(get_db),
     current_user: CurrentUser = Depends(require_mfa_aal2),

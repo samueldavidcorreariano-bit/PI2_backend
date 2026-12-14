@@ -133,7 +133,11 @@ def get_space_by_id(db: Session, space_id: uuid.UUID) -> SpaceDB:
     """Busca un espacio por su ID; lanza 404 si no existe."""
     stmt = (
         select(SpaceDB)
-        .options(selectinload(SpaceDB.availabilities))
+        .options(
+            selectinload(SpaceDB.availabilities),
+            selectinload(SpaceDB.reservations),
+            selectinload(SpaceDB.images),
+                )
         .where(SpaceDB.id == space_id)
     )
     space = db.scalars(stmt).first()
@@ -149,7 +153,10 @@ def get_spaces_by_host(db: Session, host_id: uuid.UUID) -> list[SpaceDB]:
     """Devuelve todos los espacios publicados por un host específico."""
     stmt = (
         select(SpaceDB)
-        .options(selectinload(SpaceDB.availabilities))
+        .options(
+                selectinload(SpaceDB.availabilities),
+                selectinload(SpaceDB.reservations),
+                )
         .where(SpaceDB.host_id == host_id)
         .order_by(SpaceDB.created_at.desc())
     )

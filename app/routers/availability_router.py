@@ -26,7 +26,7 @@ def _to_uuid(value: uuid.UUID | str) -> uuid.UUID:
     response_model=list[AvailabilitySlotResponse],
     status_code=status.HTTP_201_CREATED,
 )
-def publish_space_availabilities(
+def publish_space_availabilities_endpoint(
     space_id: uuid.UUID,
     slots_in: list[AvailabilitySlotBase],
     db: Session = Depends(get_db),
@@ -45,7 +45,7 @@ def publish_space_availabilities(
     "/{availability_id}",
     status_code=status.HTTP_204_NO_CONTENT,
 )
-def remove_space_availability(
+def remove_space_availability_endpoint(
     space_id: uuid.UUID,
     availability_id: uuid.UUID,
     db: Session = Depends(get_db),

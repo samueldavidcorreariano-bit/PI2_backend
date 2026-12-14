@@ -11,7 +11,7 @@ router = APIRouter(prefix="/profiles", tags=["profiles"])
 
 
 @router.get("/me", response_model=ProfileResponse)
-def read_my_profile(
+def read_my_profile_endpoint(
     db: Session = Depends(get_db),
     current_user: CurrentUser = Depends(get_current_user),
 ):
@@ -19,7 +19,7 @@ def read_my_profile(
 
 
 @router.put("/me", response_model=ProfileResponse)
-def update_my_profile(
+def update_my_profile_endpoint(
     payload: ProfileUpdate,
     db: Session = Depends(get_db),
     current_user: CurrentUser = Depends(require_mfa_aal2),
